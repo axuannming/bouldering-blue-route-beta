@@ -1,0 +1,3021 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>攀岩解題中心 · Apple 級設計對決場 (Showdown Arena)</title>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('rockclimb_showdown_state_v1');
+        var saved = raw ? JSON.parse(raw).theme : null;
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      }
+    })();
+  </script>
+  <style>
+    /* ==========================================================================
+       Apple Keynote-Grade Design Tokens (Zero External CDN · True Light & Dark)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #f5f5f7;
+      --bg-stage: #ebebf0;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f2f2f7;
+      --bg-glass: rgba(255, 255, 255, 0.80);
+      --bg-glass-strong: rgba(255, 255, 255, 0.92);
+      --bg-seg: rgba(118, 118, 128, 0.12);
+      --bg-seg-thumb: #ffffff;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #8e8e93;
+      --border-hairline: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.16), 0 4px 16px rgba(0, 0, 0, 0.06);
+      --shadow-phone: 0 28px 60px rgba(0, 0, 0, 0.18), 0 4px 14px rgba(0, 0, 0, 0.08);
+
+      --accent-neon: #0071e3;
+      --accent-neon-soft: rgba(0, 113, 227, 0.11);
+      --accent-astra: #5e5ce6;
+      --accent-astra-soft: rgba(94, 92, 230, 0.11);
+      --accent-carbon: #0f766e;
+      --accent-carbon-soft: rgba(15, 118, 110, 0.11);
+      --accent-green: #16a34a;
+      --accent-green-soft: rgba(22, 163, 74, 0.12);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.11);
+
+      --bezel-outer: #2c2c2e;
+      --bezel-rim: #636366;
+      --bezel-inner: #0b0b0d;
+      --bezel-status-bg: #ffffff;
+      --bezel-status-fg: #1d1d1f;
+
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --topbar-h: 54px;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg-canvas: #000000;
+      --bg-stage: #09090b;
+      --bg-surface: #1c1c1e;
+      --bg-surface-2: #2c2c2e;
+      --bg-glass: rgba(28, 28, 30, 0.78);
+      --bg-glass-strong: rgba(28, 28, 30, 0.94);
+      --bg-seg: rgba(118, 118, 128, 0.24);
+      --bg-seg-thumb: #3a3a3c;
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --text-tertiary: #6e6e73;
+      --border-hairline: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.70);
+      --shadow-phone: 0 32px 72px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+      --accent-neon: #2997ff;
+      --accent-neon-soft: rgba(41, 151, 255, 0.16);
+      --accent-astra: #8e8dff;
+      --accent-astra-soft: rgba(142, 141, 255, 0.18);
+      --accent-carbon: #2dd4bf;
+      --accent-carbon-soft: rgba(45, 212, 191, 0.15);
+      --accent-green: #30d158;
+      --accent-green-soft: rgba(48, 209, 88, 0.16);
+      --accent-amber: #ff9f0a;
+      --accent-amber-soft: rgba(255, 159, 10, 0.16);
+      --accent-rose: #ff453a;
+      --accent-rose-soft: rgba(255, 69, 58, 0.16);
+
+      --bezel-outer: #1c1c1e;
+      --bezel-rim: #48484a;
+      --bezel-inner: #000000;
+      --bezel-status-bg: #000000;
+      --bezel-status-fg: #f5f5f7;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       App Shell & Frosted Top Navigation Bar
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      background: var(--bg-stage);
+    }
+
+    .topbar {
+      flex: 0 0 auto;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 0 16px;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .topbar-row {
+      height: var(--topbar-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 1920px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 0 1 auto;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-neon), var(--accent-astra));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(0, 113, 227, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    /* Apple Segmented Control */
+    .segmented {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-seg);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      height: 30px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: color 0.22s var(--spring), background 0.22s var(--spring), box-shadow 0.22s var(--spring), transform 0.15s var(--spring);
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn[aria-pressed="true"],
+    .seg-btn.is-active {
+      background: var(--bg-seg-thumb);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+    }
+
+    html[data-theme="dark"] .seg-btn[aria-pressed="true"],
+    html[data-theme="dark"] .seg-btn.is-active {
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-neon { background: var(--accent-neon); }
+    .dot-astra { background: var(--accent-astra); }
+    .dot-legacy { background: var(--text-tertiary); }
+    .dot-live {
+      background: var(--accent-green);
+      box-shadow: 0 0 0 3px var(--accent-green-soft);
+    }
+
+    .topbar-center {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s var(--spring), background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-0.5px);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pill-btn.primary {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      border-color: transparent;
+    }
+
+    .pill-btn.icon-only {
+      width: 34px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .vote-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .vote-indicator.neon {
+      background: var(--accent-neon-soft);
+      color: var(--accent-neon);
+    }
+
+    .vote-indicator.astra {
+      background: var(--accent-astra-soft);
+      color: var(--accent-astra);
+    }
+
+    /* Mobile Secondary Switch Row (Hidden on Desktop) */
+    .mobile-switch-bar {
+      display: none;
+      padding: 0 0 10px;
+    }
+
+    .mobile-switch-bar .segmented {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    }
+
+    .mobile-switch-bar .seg-btn {
+      height: 32px;
+      font-size: 12px;
+      padding: 0 8px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Focus Subbar (Shown on Desktop Focus Single Mode only) */
+    .focus-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 18px;
+      background: var(--bg-glass);
+      border-bottom: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+
+    .app-shell[data-layout="focus"] .focus-bar {
+      display: flex;
+    }
+
+    .focus-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       Main Showdown Stage (Zero-Reload Shared Iframes Across All Modes!)
+       ========================================================================== */
+    .stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 22% 18%, var(--accent-neon-soft), transparent 44%),
+        radial-gradient(circle at 78% 82%, var(--accent-astra-soft), transparent 44%),
+        var(--bg-stage);
+    }
+
+    .stage.is-dragging iframe {
+      pointer-events: none;
+    }
+
+    /* Contender Pane Wrapper */
+    .pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      transition: opacity 0.25s var(--spring);
+    }
+
+    .pane-legacy {
+      display: none;
+    }
+
+    /* Pane Header (Visible in Split & iPhone modes on Desktop) */
+    .pane-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--bg-glass);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .pane-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .pane-name {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pane-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .pane-badge.neon {
+      background: var(--accent-neon-soft);
+      color: var(--accent-neon);
+    }
+
+    .pane-badge.astra {
+      background: var(--accent-astra-soft);
+      color: var(--accent-astra);
+    }
+
+    .pane-badge.legacy {
+      background: var(--bg-seg);
+      color: var(--text-secondary);
+    }
+
+    .pane-score-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-2);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pane-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      height: 27px;
+      padding: 0 8px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .mini-btn:hover {
+      background: var(--bg-seg);
+      color: var(--text-primary);
+    }
+
+    .mini-btn.voted-neon {
+      background: var(--accent-neon-soft);
+      color: var(--accent-neon);
+      font-weight: 600;
+    }
+
+    .mini-btn.voted-astra {
+      background: var(--accent-astra-soft);
+      color: var(--accent-astra);
+      font-weight: 600;
+    }
+
+    /* Viewport Frame Container (Becomes realistic iPhone in `iphone` mode, full box in `split`/`focus`) */
+    .viewport-host {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .device-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      position: relative;
+      overflow: hidden;
+      transition: border-radius 0.3s var(--spring), box-shadow 0.3s var(--spring);
+    }
+
+    .device-statusbar,
+    .device-homebar {
+      display: none;
+    }
+
+    .frame-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      background: var(--bg-surface);
+    }
+
+    .contender-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: var(--bg-surface);
+    }
+
+    /* Split Divider Handle (Full Split Width Mode) */
+    .split-divider {
+      display: none;
+      flex: 0 0 9px;
+      cursor: col-resize;
+      position: relative;
+      background: transparent;
+      z-index: 10;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .split-divider::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 4px;
+      width: 1px;
+      background: var(--border-strong);
+      transition: background 0.16s ease, width 0.16s ease, left 0.16s ease;
+    }
+
+    .split-divider::after {
+      content: "";
+      width: 4px;
+      height: 40px;
+      border-radius: 99px;
+      background: var(--text-tertiary);
+      opacity: 0.45;
+      transition: opacity 0.16s ease, transform 0.16s ease, background 0.16s ease;
+    }
+
+    .split-divider:hover::after,
+    .stage.is-dragging .split-divider::after {
+      opacity: 1;
+      background: var(--accent-neon);
+      transform: scaleY(1.15);
+    }
+
+    /* ==========================================================================
+       Desktop Layout 1: iPhone 390px Side-by-Side Device Mockup Mode
+       ========================================================================== */
+    .app-shell[data-layout="iphone"] .stage {
+      padding: 14px 20px 18px;
+      gap: 28px;
+      overflow: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-shell[data-layout="iphone"] .pane-neon,
+    .app-shell[data-layout="iphone"] .pane-astra {
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-shell[data-layout="iphone"] .pane-header {
+      width: 100%;
+      max-width: 416px;
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .app-shell[data-layout="iphone"] .viewport-host {
+      flex: 0 0 auto;
+      overflow: visible;
+      /* Dynamic scaled size is written inline by JS ResizeObserver */
+    }
+
+    .app-shell[data-layout="iphone"] .device-shell {
+      width: 416px;  /* 390px screen + 13px bezel each side */
+      height: 912px; /* 844px screen + 42px status + 20px home + 6px border */
+      padding: 11px;
+      border-radius: 54px;
+      background: linear-gradient(145deg, var(--bezel-rim), var(--bezel-outer) 35%, var(--bezel-inner));
+      box-shadow: var(--shadow-phone);
+      transform-origin: top left;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .app-shell[data-layout="iphone"] .device-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 43px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--bezel-status-bg);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .app-shell[data-layout="iphone"] .device-statusbar {
+      display: flex;
+      flex: 0 0 38px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      background: var(--bezel-status-bg);
+      color: var(--bezel-status-fg);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      user-select: none;
+      position: relative;
+      border-bottom: 0.5px solid var(--border-hairline);
+    }
+
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 104px;
+      height: 24px;
+      border-radius: 999px;
+      background: #000000;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 9px;
+    }
+
+    .dynamic-island::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2a4a7f, #0a1020 70%);
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .app-shell[data-layout="iphone"] .frame-wrap {
+      width: 390px;
+      height: 834px;
+      flex: 1 1 auto;
+    }
+
+    .app-shell[data-layout="iphone"] .device-homebar {
+      display: flex;
+      flex: 0 0 18px;
+      align-items: center;
+      justify-content: center;
+      background: var(--bezel-status-bg);
+      border-top: 0.5px solid var(--border-hairline);
+    }
+
+    .app-shell[data-layout="iphone"] .device-homebar::after {
+      content: "";
+      width: 124px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--text-tertiary);
+      opacity: 0.45;
+    }
+
+    /* Zoom badge floating subtly in bottom-right of iPhone mode */
+    .iphone-zoom-pill {
+      display: none;
+      position: fixed;
+      right: 16px;
+      bottom: 14px;
+      z-index: 25;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-sm);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell[data-layout="iphone"] .iphone-zoom-pill {
+      display: inline-flex;
+    }
+
+    .iphone-zoom-pill button {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-neon);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .iphone-zoom-pill button:hover {
+      background: var(--accent-neon-soft);
+    }
+
+    /* ==========================================================================
+       Desktop Layout 2: Full Split Width (50/50 Resizable)
+       ========================================================================== */
+    .app-shell[data-layout="split"] .stage {
+      padding: 0;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    .app-shell[data-layout="split"] .pane-neon {
+      flex: 0 0 var(--split-left, 50%);
+    }
+
+    .app-shell[data-layout="split"] .pane-astra {
+      flex: 1 1 auto;
+    }
+
+    .app-shell[data-layout="split"] .split-divider {
+      display: flex;
+    }
+
+    .app-shell[data-layout="split"] .device-screen {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       Desktop Layout 3: Focus Single Mode
+       ========================================================================== */
+    .app-shell[data-layout="focus"] .stage {
+      padding: 0;
+    }
+
+    .app-shell[data-layout="focus"] .pane {
+      display: none;
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+    }
+
+    .app-shell[data-layout="focus"] .pane-header {
+      display: none;
+    }
+
+    .app-shell[data-layout="focus"] .device-screen {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-shell[data-layout="focus"][data-active="neon"] .pane-neon,
+    .app-shell[data-layout="focus"][data-active="astra"] .pane-astra,
+    .app-shell[data-layout="focus"][data-active="legacy"] .pane-legacy {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       Responsive Mobile Mode (< 900px): Full-Screen Seamless Contender Switching
+       ========================================================================== */
+    @media (max-width: 899px) {
+      :root {
+        --topbar-h: 46px;
+      }
+
+      .topbar {
+        padding: 0 12px;
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+
+      .brand-title {
+        font-size: 13px;
+      }
+
+      .brand-mark {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+      }
+
+      .topbar-actions {
+        gap: 6px;
+      }
+
+      .vote-indicator {
+        padding: 1px 6px;
+        font-size: 10.5px;
+      }
+
+      .brand-sub,
+      .desktop-layout-seg,
+      .focus-bar,
+      .iphone-zoom-pill,
+      .btn-label-desktop {
+        display: none !important;
+      }
+
+      .mobile-switch-bar {
+        display: block;
+      }
+
+      .pill-btn {
+        height: 32px;
+        padding: 0 10px;
+        font-size: 12px;
+      }
+
+      .pill-btn.icon-only {
+        width: 32px;
+        padding: 0;
+      }
+
+      /* Override any desktop layout mode on mobile to clean full-screen */
+      .app-shell .stage {
+        padding: 0 !important;
+        gap: 0 !important;
+        overflow: hidden !important;
+        align-items: stretch !important;
+      }
+
+      .app-shell .pane {
+        display: none !important;
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        height: 100% !important;
+        gap: 0 !important;
+      }
+
+      .app-shell .pane-header,
+      .app-shell .split-divider,
+      .app-shell .device-statusbar,
+      .app-shell .device-homebar {
+        display: none !important;
+      }
+
+      .app-shell .viewport-host {
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .app-shell .device-shell {
+        position: relative !important;
+        width: 100% !important;
+        height: 100% !important;
+        transform: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: var(--bg-surface) !important;
+      }
+
+      .app-shell .device-screen {
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+
+      .app-shell .frame-wrap {
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .app-shell[data-active="neon"] .pane-neon,
+      .app-shell[data-active="astra"] .pane-astra,
+      .app-shell[data-active="legacy"] .pane-legacy {
+        display: flex !important;
+      }
+    }
+
+    /* ==========================================================================
+       Collapsible Judge's Drawer / Modal (Slide-Over Desktop · Bottom Sheet Mobile)
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.36);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--spring);
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: min(560px, calc(100vw - 24px));
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-glass-strong);
+      backdrop-filter: saturate(180%) blur(28px);
+      -webkit-backdrop-filter: saturate(180%) blur(28px);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      transform: translateX(calc(100% + 28px));
+      opacity: 0.4;
+      pointer-events: none;
+      transition: transform 0.38s var(--spring), opacity 0.28s var(--spring);
+      overflow: hidden;
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 720px) {
+      .drawer {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: min(88dvh, 760px);
+        border-radius: 24px 24px 0 0;
+        border-bottom: none;
+        transform: translateY(104%);
+      }
+      .drawer.is-open {
+        transform: translateY(0);
+      }
+    }
+
+    .drawer-grabber {
+      display: none;
+      width: 38px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--text-tertiary);
+      opacity: 0.45;
+      margin: 10px auto 2px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 720px) {
+      .drawer-grabber {
+        display: block;
+      }
+    }
+
+    .drawer-header {
+      flex: 0 0 auto;
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drawer-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .drawer-subtitle {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-seg);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.16s var(--spring);
+    }
+
+    .close-btn:hover {
+      background: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .close-btn:active {
+      transform: scale(0.92);
+    }
+
+    .drawer-tabs {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .drawer-tabs .seg-btn {
+      font-size: 11.5px;
+      padding: 0 4px;
+      height: 30px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .drawer-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 18px 20px 28px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .drawer-panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: panelFade 0.24s var(--spring);
+    }
+
+    .drawer-panel.is-active {
+      display: flex;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards inside Drawer */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .card-desc {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    #carbonVerdictText {
+      white-space: pre-line;
+    }
+
+    .cloud-editions-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .cloud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      transition: transform 0.16s var(--spring), border-color 0.16s ease;
+    }
+
+    .cloud-chip:hover {
+      transform: translateY(-0.5px);
+      border-color: var(--border-strong);
+    }
+
+    .cloud-chip.neon { color: var(--accent-neon); background: var(--accent-neon-soft); border-color: transparent; }
+    .cloud-chip.astra { color: var(--accent-astra); background: var(--accent-astra-soft); border-color: transparent; }
+
+    /* Personal Vote Box */
+    .vote-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 440px) {
+      .vote-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .vote-card {
+      position: relative;
+      text-align: left;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-hairline);
+      background: var(--bg-surface-2);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: transform 0.2s var(--spring), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .vote-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+    }
+
+    .vote-card:active {
+      transform: scale(0.98);
+    }
+
+    .vote-card.selected-neon {
+      border-color: var(--accent-neon);
+      background: var(--accent-neon-soft);
+      box-shadow: 0 0 0 3px var(--accent-neon-soft);
+    }
+
+    .vote-card.selected-astra {
+      border-color: var(--accent-astra);
+      background: var(--accent-astra-soft);
+      box-shadow: 0 0 0 3px var(--accent-astra-soft);
+    }
+
+    .vote-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .vote-model {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .vote-cta {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .vote-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: transparent;
+      transition: all 0.2s var(--spring);
+    }
+
+    .vote-card.selected-neon .vote-check {
+      background: var(--accent-neon);
+      border-color: var(--accent-neon);
+      color: #fff;
+    }
+
+    .vote-card.selected-astra .vote-check {
+      background: var(--accent-astra);
+      border-color: var(--accent-astra);
+      color: #fff;
+    }
+
+    .vote-status-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .vote-note-input {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface-2);
+      font-size: 13px;
+      resize: vertical;
+      min-height: 58px;
+      outline: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .vote-note-input:focus {
+      border-color: var(--accent-neon);
+      background: var(--bg-surface);
+    }
+
+    .link-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-neon);
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: background 0.16s ease;
+    }
+
+    .link-btn:hover {
+      background: var(--accent-neon-soft);
+    }
+
+    /* 5-Dimension Apple UX Scorecard */
+    .score-summary-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-surface-2);
+      margin-bottom: 14px;
+    }
+
+    .score-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .score-col.right {
+      text-align: right;
+      align-items: flex-end;
+    }
+
+    .score-num {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .score-num.neon { color: var(--accent-neon); }
+    .score-num.astra { color: var(--accent-astra); }
+
+    .score-vs {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .dim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dim-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .dim-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .dim-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dim-name {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .dim-en {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin-left: 4px;
+      font-weight: 500;
+    }
+
+    .dim-nums {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .dim-bars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .bar-track {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--bg-seg);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.55s var(--spring);
+    }
+
+    .bar-fill.neon { background: var(--accent-neon); }
+    .bar-fill.astra { background: var(--accent-astra); }
+
+    .dim-note {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Debate Timeline Cards */
+    .round-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .round-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+      width: fit-content;
+    }
+
+    .speaker-block {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border-left: 3px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .speaker-block.carbon { border-left-color: var(--accent-carbon); }
+    .speaker-block.neon { border-left-color: var(--accent-neon); }
+    .speaker-block.astra { border-left-color: var(--accent-astra); }
+
+    .speaker-name {
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .speaker-block.carbon .speaker-name { color: var(--accent-carbon); }
+    .speaker-block.neon .speaker-name { color: var(--accent-neon); }
+    .speaker-block.astra .speaker-name { color: var(--accent-astra); }
+
+    .speaker-text {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    /* Video Reports List */
+    .report-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .report-row {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .report-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .report-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+    }
+
+    .tag.purple { background: rgba(147, 51, 234, 0.14); color: #9333ea; }
+    .tag.crimson { background: var(--accent-rose-soft); color: var(--accent-rose); }
+    .tag.blue { background: var(--accent-neon-soft); color: var(--accent-neon); }
+    .tag.ok { background: var(--accent-green-soft); color: var(--accent-green); }
+    .tag.warn { background: var(--accent-amber-soft); color: var(--accent-amber); }
+    html[data-theme="dark"] .tag.purple { color: #c084fc; }
+
+    .report-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .report-summary {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .report-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+    }
+
+    .open-drive-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-neon-soft);
+      color: var(--accent-neon);
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 0.16s var(--spring), background 0.16s ease;
+    }
+
+    .open-drive-btn:hover {
+      transform: translateY(-0.5px);
+    }
+
+    .open-drive-btn.disabled {
+      background: var(--bg-surface-2);
+      color: var(--text-tertiary);
+      pointer-events: none;
+    }
+
+    /* 3-Min Gym Watch Pipeline */
+    .pipeline-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pipe-step {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+    }
+
+    .pipe-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-neon-soft);
+      color: var(--accent-neon);
+      font-size: 12px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .pipe-label {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .pipe-detail {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .pipe-time {
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--accent-green);
+      white-space: nowrap;
+    }
+
+    .code-snippet {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-primary);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .status-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--accent-green-soft);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .status-banner.pending {
+      background: var(--accent-amber-soft);
+    }
+
+    /* Toast Feedback */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 16px);
+      z-index: 140;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s var(--spring), transform 0.24s var(--spring);
+      white-space: nowrap;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .kbd-hints {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell" data-layout="iphone" data-active="neon">
+    <!-- ======================================================================
+         Top Frosted Glass Keynote Bar
+         ====================================================================== -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3 4 15l5-2 3 8 3-8 5 2-4-12"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">攀岩解題中心 · 設計對決場</span>
+            <span class="brand-sub" id="arenaStatusSub">Gemini Neon (XHigh) vs GPT-6.3 Astra (Extra High)</span>
+          </div>
+        </div>
+
+        <!-- Desktop View Layout Switcher -->
+        <div class="topbar-center desktop-layout-seg">
+          <div class="segmented" role="group" aria-label="檢視模式切換">
+            <button type="button" class="seg-btn is-active" data-layout-btn="iphone" aria-pressed="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="3"/><line x1="10" y1="5" x2="14" y2="5"/>
+              </svg>
+              iPhone 390px
+            </button>
+            <button type="button" class="seg-btn" data-layout-btn="split" aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/>
+              </svg>
+              並排全寬
+            </button>
+            <button type="button" class="seg-btn" data-layout-btn="focus" aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+              </svg>
+              單頁專注
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Quick Actions -->
+        <div class="topbar-actions">
+          <button type="button" class="pill-btn" id="btnOpenReports" title="6 支影片報告與岩館即時流">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+            </svg>
+            <span>報告</span>
+          </button>
+          <button type="button" class="pill-btn primary" id="btnOpenJudge" title="開啟評審抽屜 (快捷鍵 J)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            <span>評審</span>
+            <span class="vote-indicator" id="topVoteBadge" hidden></span>
+          </button>
+          <button type="button" class="pill-btn icon-only" id="btnThemeToggle" title="切換深色／淺色模式" aria-label="切換深色或淺色模式">
+            <svg id="themeIconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg id="themeIconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Segmented Switcher (< 900px) -->
+      <div class="mobile-switch-bar">
+        <div class="segmented" role="group" aria-label="手機作品切換">
+          <button type="button" class="seg-btn is-active" data-contender-btn="neon" aria-pressed="true">
+            <span class="dot dot-neon"></span>Neon (XHigh)
+          </button>
+          <button type="button" class="seg-btn" data-contender-btn="astra" aria-pressed="false">
+            <span class="dot dot-astra"></span>GPT-6.3 Astra
+          </button>
+          <button type="button" class="seg-btn" data-contender-btn="legacy" aria-pressed="false">
+            舊版參考
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Desktop Focus Mode Sub-Bar -->
+    <div class="focus-bar" id="focusBar">
+      <div class="segmented" role="group" aria-label="單頁專注作品切換">
+        <button type="button" class="seg-btn is-active" data-contender-btn="neon" aria-pressed="true">
+          <span class="dot dot-neon"></span>Gemini Neon (XHigh)
+        </button>
+        <button type="button" class="seg-btn" data-contender-btn="astra" aria-pressed="false">
+          <span class="dot dot-astra"></span>GPT-6.3 Astra (Extra High)
+        </button>
+        <button type="button" class="seg-btn" data-contender-btn="legacy" aria-pressed="false">
+          <span class="dot dot-legacy"></span>舊版參考 (climbing-solver-hub)
+        </button>
+      </div>
+      <div class="focus-meta">
+        <button type="button" class="mini-btn" id="btnFocusReload">↻ 重新載入</button>
+        <a class="mini-btn" id="btnFocusOpenTab" href="./apple-edition-neon.html" target="_blank" rel="noopener">新分頁開啟 ↗</a>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         Live Contenders Arena Stage (Zero-Reload Shared Iframes)
+         ====================================================================== -->
+    <main class="stage" id="arenaStage">
+      <!-- Contender A: Gemini Neon (XHigh) -->
+      <section class="pane pane-neon" aria-label="Gemini Neon (XHigh) 獨立作品">
+        <div class="pane-header">
+          <div class="pane-title-wrap">
+            <span class="dot dot-neon"></span>
+            <span class="pane-name">Gemini Neon</span>
+            <span class="pane-badge neon">XHigh</span>
+            <span class="pane-score-chip" id="chipScoreNeon">待評分</span>
+          </div>
+          <div class="pane-tools">
+            <button type="button" class="mini-btn" id="btnQuickVoteNeon" data-quick-vote="neon" title="投給 Gemini Neon">投它</button>
+            <button type="button" class="mini-btn" data-focus-target="neon" title="單頁放大檢視">放大</button>
+            <button type="button" class="mini-btn" data-reload-frame="neon" title="重新載入">↻</button>
+            <a class="mini-btn" href="./apple-edition-neon.html" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+          </div>
+        </div>
+        <div class="viewport-host" data-phone-host="neon">
+          <div class="device-shell" data-phone-shell="neon">
+            <div class="device-screen">
+              <div class="device-statusbar" aria-hidden="true">
+                <span>9:41</span>
+                <div class="dynamic-island"></div>
+                <div class="status-icons">
+                  <svg width="14" height="10" viewBox="0 0 18 12" fill="currentColor"><rect x="1" y="7" width="3" height="5" rx="1"/><rect x="5.5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="14.5" y="0" width="3" height="12" rx="1"/></svg>
+                  <svg width="20" height="10" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1" width="19" height="10" rx="2.5"/><rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor" stroke="none"/><path d="M22 4.5v3" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+              <div class="frame-wrap">
+                <iframe id="frameNeon" class="contender-frame" src="./apple-edition-neon.html" title="Gemini Neon (XHigh) 攀岩解題中心"></iframe>
+              </div>
+              <div class="device-homebar" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resizable Divider (Only visible in Full Split Width Mode) -->
+      <div class="split-divider" id="splitDivider" role="separator" aria-orientation="vertical" aria-label="拖曳調整左右寬度，雙擊還原 50/50" title="拖曳調整寬度 · 雙擊還原 50/50"></div>
+
+      <!-- Contender B: GPT-6.3 Astra (Extra High) -->
+      <section class="pane pane-astra" aria-label="GPT-6.3 Astra (Extra High) 獨立作品">
+        <div class="pane-header">
+          <div class="pane-title-wrap">
+            <span class="dot dot-astra"></span>
+            <span class="pane-name">GPT-6.3 Astra</span>
+            <span class="pane-badge astra">Extra High</span>
+            <span class="pane-score-chip" id="chipScoreAstra">待評分</span>
+          </div>
+          <div class="pane-tools">
+            <button type="button" class="mini-btn" id="btnQuickVoteAstra" data-quick-vote="astra" title="投給 GPT-6.3 Astra">投它</button>
+            <button type="button" class="mini-btn" data-focus-target="astra" title="單頁放大檢視">放大</button>
+            <button type="button" class="mini-btn" data-reload-frame="astra" title="重新載入">↻</button>
+            <a class="mini-btn" href="./apple-edition-astra.html" target="_blank" rel="noopener" title="在新分頁開啟">↗</a>
+          </div>
+        </div>
+        <div class="viewport-host" data-phone-host="astra">
+          <div class="device-shell" data-phone-shell="astra">
+            <div class="device-screen">
+              <div class="device-statusbar" aria-hidden="true">
+                <span>9:41</span>
+                <div class="dynamic-island"></div>
+                <div class="status-icons">
+                  <svg width="14" height="10" viewBox="0 0 18 12" fill="currentColor"><rect x="1" y="7" width="3" height="5" rx="1"/><rect x="5.5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="14.5" y="0" width="3" height="12" rx="1"/></svg>
+                  <svg width="20" height="10" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1" width="19" height="10" rx="2.5"/><rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor" stroke="none"/><path d="M22 4.5v3" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+              <div class="frame-wrap">
+                <iframe id="frameAstra" class="contender-frame" src="./apple-edition-astra.html" title="GPT-6.3 Astra (Extra High) 攀岩解題中心"></iframe>
+              </div>
+              <div class="device-homebar" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Baseline Legacy Reference (Lazy-loaded on demand in Focus / Mobile Mode) -->
+      <section class="pane pane-legacy" aria-label="舊版參考 climbing-solver-hub.html">
+        <div class="viewport-host">
+          <div class="device-shell">
+            <div class="device-screen">
+              <div class="frame-wrap">
+                <iframe id="frameLegacy" class="contender-frame" data-src="./climbing-solver-hub.html" title="舊版參考 climbing-solver-hub.html"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating iPhone Mockup Scale Indicator -->
+      <div class="iphone-zoom-pill" id="iphoneZoomPill">
+        <span id="zoomReadout">390×844 · 自動縮放</span>
+        <button type="button" id="btnToggleZoomFit">切換 100%</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       Collapsible Judge's Drawer / Modal
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="judgeDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-grabber" aria-hidden="true"></div>
+    <div class="drawer-header">
+      <div class="drawer-title-row">
+        <div>
+          <h2 class="drawer-title" id="drawerTitle">評審控制台 &amp; 岩館報告中心</h2>
+          <p class="drawer-subtitle" id="drawerSubtitle">Carbon High 五維度評分 · 三方辯論精華 · 6 支 DirectML 影片報告</p>
+        </div>
+        <button type="button" class="close-btn" id="btnCloseDrawer" aria-label="關閉評審抽屜">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="segmented drawer-tabs" role="tablist" aria-label="評審抽屜分頁">
+        <button type="button" class="seg-btn is-active" role="tab" data-drawer-tab="scorecard" aria-selected="true">評分與投票</button>
+        <button type="button" class="seg-btn" role="tab" data-drawer-tab="debate" aria-selected="false">辯論精華</button>
+        <button type="button" class="seg-btn" role="tab" data-drawer-tab="reports" aria-selected="false">6 支報告</button>
+        <button type="button" class="seg-btn" role="tab" data-drawer-tab="gymwatch" aria-selected="false">3 分鐘即時流</button>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Panel 1: Scorecard + Personal Vote -->
+      <div class="drawer-panel is-active" id="panel-scorecard" role="tabpanel">
+        <!-- Interactive Personal Voting -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-kicker">YOUR PERSONAL VERDICT · LOCALSTORAGE 記憶</div>
+              <h3 class="card-title">你這輪想投給哪一位選手？</h3>
+            </div>
+            <span class="tag ok" id="voteSavedTag" hidden>已儲存</span>
+          </div>
+          <p class="card-desc">實際滑過兩邊的 390px 手機畫面與互動模擬器後，記下你最順手、最有「不用學就會用」直覺感的作品。</p>
+
+          <div class="vote-grid">
+            <button type="button" class="vote-card" id="voteCardNeon" data-vote="neon">
+              <div class="vote-card-top">
+                <span class="vote-model">Contender A · Gemini</span>
+                <span class="vote-check" aria-hidden="true">✓</span>
+              </div>
+              <span class="vote-cta">這輪我投給 Gemini Neon</span>
+              <span class="vote-model">apple-edition-neon.html</span>
+            </button>
+
+            <button type="button" class="vote-card" id="voteCardAstra" data-vote="astra">
+              <div class="vote-card-top">
+                <span class="vote-model">Contender B · OpenAI</span>
+                <span class="vote-check" aria-hidden="true">✓</span>
+              </div>
+              <span class="vote-cta">這輪我投給 GPT-6.3 Astra</span>
+              <span class="vote-model">apple-edition-astra.html</span>
+            </button>
+          </div>
+
+          <textarea class="vote-note-input" id="voteNoteInput" placeholder="寫下你的評審備註（自動存在本機，例如：哪邊的首屏最一眼看懂、滑動手感或按鈕位置更喜歡誰…）"></textarea>
+
+          <div class="vote-status-row">
+            <span id="voteTimestampText">尚未投票 · 投票與備註僅存在本機瀏覽器</span>
+            <div>
+              <button type="button" class="link-btn" id="btnCopyVerdict">複製心得</button>
+              <button type="button" class="link-btn" id="btnResetVote">清除</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5-Dimension Apple UX Scorecard -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-kicker">CARBON HIGH · 5-DIMENSION APPLE UX SCORECARD</div>
+              <h3 class="card-title">五維度 Apple 體驗評分表</h3>
+            </div>
+            <span class="tag warn" id="scoreStatusTag">評審中</span>
+          </div>
+
+          <div class="score-summary-banner">
+            <div class="score-col">
+              <span class="vote-model">Gemini Neon (XHigh)</span>
+              <span class="score-num neon" id="totalScoreNeon">--</span>
+            </div>
+            <span class="score-vs">滿分 100</span>
+            <div class="score-col right">
+              <span class="vote-model">GPT-6.3 Astra (XHigh)</span>
+              <span class="score-num astra" id="totalScoreAstra">--</span>
+            </div>
+          </div>
+
+          <div class="dim-list" id="scorecardList"></div>
+        </section>
+
+        <!-- Carbon High Final Verdict -->
+        <section class="card" id="verdictCard">
+          <div class="card-kicker">CARBON HIGH 總評結語</div>
+          <p class="card-desc" id="carbonVerdictText"></p>
+        </section>
+
+        <div class="kbd-hints">
+          <span><kbd>1</kbd> iPhone 並排</span>
+          <span><kbd>2</kbd> 全寬並排</span>
+          <span><kbd>3</kbd> 單頁專注</span>
+          <span><kbd>J</kbd> 評審抽屜</span>
+          <span><kbd>R</kbd> 重新整理</span>
+        </div>
+      </div>
+
+      <!-- Panel 2: Key Debate Highlights -->
+      <div class="drawer-panel" id="panel-debate" role="tabpanel">
+        <div id="debateContainer" class="report-list"></div>
+      </div>
+
+      <!-- Panel 3: 6 DirectML Video Reports -->
+      <div class="drawer-panel" id="panel-reports" role="tabpanel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-kicker">AMD RX 6700 XT · ONNXRUNTIME DIRECTML</div>
+              <h3 class="card-title">2026-12-24 實拍 6 支 AI 姿態診斷報告</h3>
+            </div>
+            <a class="open-drive-btn" id="driveFolderLink" href="https://drive.google.com/drive/folders/1K3urhE8c6P1DuAUzuxt3hGt67FY3FP92" target="_blank" rel="noopener">Drive 資料夾 ↗</a>
+          </div>
+          <p class="card-desc" id="reportsIntroText">
+            所有報告皆為 100% 離線單檔 HTML，含 HALPE-26 骨架、重心鉛垂線、172/-2/76 跨距光環與路人過濾（IMG_5542 為 0.3 秒誤觸短片已自動跳過）。
+          </p>
+          <div class="cloud-editions-row" id="cloudEditionsRow"></div>
+        </div>
+        <div class="report-list" id="reportsList"></div>
+      </div>
+
+      <!-- Panel 4: 3-Minute Gym Live Watch Summary -->
+      <div class="drawer-panel" id="panel-gymwatch" role="tabpanel">
+        <div class="status-banner" id="gymWatchBanner">
+          <div>
+            <strong>岩館當場 3 分鐘自動出報告工作流（-GymWatch）</strong><br/>
+            <span id="gymWatchBannerSub">出門去岩館前在電腦雙擊啟動，現場拍完上傳 Google Drive 根目錄，30 秒內自動接手分析並回傳手機版報告。</span>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="card-kicker">END-TO-END LATENCY BUDGET · 實測耗時拆解</div>
+          <h3 class="card-title">從「拍完上傳」到「手機看報告」全流程</h3>
+          <div class="pipeline-steps" id="gymPipelineSteps"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-kicker">3-STEP LAUNCHER · 本機一鍵啟動</div>
+          <h3 class="card-title">去岩館前只要做這 3 步</h3>
+          <div class="code-snippet" id="gymLaunchSnippet"></div>
+          <p class="card-desc" id="gymAuthStatusNote"></p>
+        </section>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         SHOWDOWN_DATA — Single Source of Truth (Easy v2 Live Data Injection)
+         ====================================================================== */
+      const SHOWDOWN_DATA = {
+        stageStatus: 'Carbon High 終審揭曉 · Astra 96.5 🏆 vs Neon 95.5 🥈（僅差 1.0 分）',
+        scorecardReady: true,
+        totals: {
+          neon: 95.5,
+          astra: 96.5
+        },
+        carbonVerdict:
+          '雙強皆達 Cupertino 原生應用水準、100% 零功能刪減且 Winter 剛體 2-link IK 零拉伸，最終僅差 1.0 分（Astra 96.5 🏆 vs Neon 95.5 🥈）：\n' +
+          '• 偏好「0 門檻、一開 3 秒零捲動單手操作、Apple 原生導覽般極簡克制、60 秒讀線同牆畫箭頭」👉 選 GPT-6.3 Astra (Extra High)（96.5 分，單輪深思建構耗時較長）。\n' +
+          '• 偏好「一開屏看穿三色可及光環與受力變化、E1–E4 急診一鍵跳回試算牆、Apple Health 級視覺透視與極速迭代」👉 選 Gemini Neon (XHigh)（95.5 分）。',
+        dimensions: [
+          {
+            id: 'first-screen',
+            name: '零學習首屏',
+            en: 'Zero-Learning First Screen',
+            neon: 18.5,
+            astra: 19.5,
+            note: 'Astra 在 390×844 達成「岩牆＋起步引線＋10 步進度條＋播放鍵＋側身開關＋底欄」100% 一屏零捲動；Neon 已消除黑邊並修妥 H1 頭膝構圖，僅 1..10 步驟列需輕滑 ~45px。'
+          },
+          {
+            id: 'visual-craft',
+            name: '視覺與動態工藝',
+            en: 'Visual Craft & Motion',
+            neon: 19.5,
+            astra: 19.5,
+            note: '雙雙滿分級水準！Astra 具 60 秒讀線同牆黃箭頭、拖曳放大鏡 Loupe 與臨界阻尼彈簧；Neon 具 60fps 拖曳即時剛體 IK、鎖骨錨定插值、首屏三色光環與純黑 OLED 質感。'
+          },
+          {
+            id: 'feature-parity',
+            name: '100% 功能完整度',
+            en: 'Full Feature Parity',
+            neon: 19.5,
+            astra: 19.0,
+            note: '兩作皆 100% 零刪減保留全部功能與 9/9 原圖 JPEG。Neon 新增 E1–E4 一鍵跳回試算牆對應示範且三分頁最直覺；Astra 桌機已補齊常駐 4 儀表與雙欄展開，僅手機端 E1–E4 仍需開抽屜。'
+          },
+          {
+            id: 'mobile-ergonomics',
+            name: '手機操作手感',
+            en: 'Mobile Ergonomics (390px)',
+            neon: 18.5,
+            astra: 19.5,
+            note: 'Astra 闖關模式完成逆轉：岩牆擴回 344px、H6 標籤自動引線避讓頭部零遮擋，三大模式在 390×844 全數零捲動同屏；Neon 全狀態 0 水平溢出，僅闖關提示鈕需微滑觸達。'
+          },
+          {
+            id: 'delight-factor',
+            name: '驚喜感與語言溫度',
+            en: 'Coaching Clarity & Delight',
+            neon: 19.5,
+            astra: 19.0,
+            note: 'Neon 空間化白話命名貫穿全局，修妥 Step 1 負荷（25.9kg/34% 綠燈與直手省電完全一致）並讓失敗重現隨體格動態重算；Astra 主文案洗鍊去代號化，僅 Step 1 仍見紅條 46.8kg。'
+          }
+        ],
+        debateRounds: [
+          {
+            round: 'Round 1 · 病灶診斷與 Apple 設計宣言',
+            entries: [
+              {
+                role: 'carbon',
+                speaker: 'Carbon High（UX 總監）',
+                meta: 'Board #29',
+                text: '刺破舊版四大病灶：把岩牆藏在 Tab 2（首屏砸微積分考卷）、模擬器前壓 13 個控制項造成「駕駛艙過載」、工程黑話（745.6 N / Barn-Door）搶走身體直覺、等權重灰框海。確立「Hero-First 活岩牆＋頂部動態體格膠囊＋白話優先」5 大評分鐵律。'
+              },
+              {
+                role: 'neon',
+                speaker: 'Gemini Neon (XHigh)',
+                meta: 'Board #28',
+                text: '主張「Canvas-First Spatial Coaching（活岩牆即首屏）」：預設載入 172/170/76，直接展現三色可及光環與剛體骨架，配白話教練卡與 rAF 逐幀 Winter 2-link 剛體 IK；60 秒預備與 7 片實拍收納進底部漂浮毛玻璃 Dock。'
+              },
+              {
+                role: 'astra',
+                speaker: 'GPT-6.3 Astra (Extra High)',
+                meta: 'Board #33',
+                text: '提出「One Wall. One Move.（一面牆，一次只教一個動作）」三層漸進揭露（行動 → 理解 → 研究），一眼抓出舊版 boot() 直接跳第 7 步的斷裂感，並主張嵌入原解析度 309 KB wall-photo.jpg（9 圖合計 928 KB）與「實拍 → 模擬 → 返回原片」閉環。'
+              }
+            ]
+          },
+          {
+            round: 'Round 2 · 首屏哲學交鋒與盲點質詢',
+            entries: [
+              {
+                role: 'neon',
+                speaker: 'Gemini Neon 挑戰 Astra',
+                meta: 'Board #34 / #39',
+                text: '採納 Astra 的 309 KB 原圖與直接拖曳手腳，但挑戰把靜態 H1 放 Tab 1、活骨架藏 Tab 2 會造成「雙岩牆入口」；吸收 Carbon 建議後改為純二元切換（跟著爬 ⇄ 自己試）＋ Step 1 開場＋一鍵對比 57.5s。'
+              },
+              {
+                role: 'astra',
+                speaker: 'GPT-6.3 Astra 反擊與實算驗證',
+                meta: 'Board #42',
+                text: '堅持「新手不應預設自己知道 57.5s 是什麼」，升級讓 60 秒讀線直接在同牆畫黃色吃力箭頭與支撐三角；並實跑原版引擎指正 t=57.5s 真實超距是 5.1 cm 而非提案口述的 14 cm，展現硬核物理嚴謹度。'
+              },
+              {
+                role: 'carbon',
+                speaker: 'Carbon High 雙向拆雷',
+                meta: 'Board #35 / #53',
+                text: '實機初稿評分僅差 1 分（89.5 vs 88.5），精準指出 Neon 手機黑邊、Step 1 假紅燈矛盾與拖曳圓標未聯動骨架，以及 Astra 單一 450px 抽屜過度收納、手機闖關窄牆讓 H6 黑標蓋掉攀岩者頭部等關鍵盲點。'
+              }
+            ]
+          },
+          {
+            round: 'Round 3 & 4 · 交叉抓蟲、雙向精修與最終裁決',
+            entries: [
+              {
+                role: 'neon',
+                speaker: 'Neon 評 Astra & 最終精修（1,082.4 KB）',
+                meta: 'Board #51 / #55',
+                text: '抓出 Astra 單一 Modal 過度收納、手機藏步驟條與深色首屏白閃（FOUC）；自身最終版消除黑邊、修妥 Step 1 膝蓋與 25.9kg 綠燈一致、升級 60fps 拖曳即時解剛體 IK、補上 E1–E4 一鍵跳牆與實拍 Lightbox，並全數修復 Astra 抓出的狀態邊界 Bug。'
+              },
+              {
+                role: 'astra',
+                speaker: 'Astra 實跑抓蟲 & 最終精修（1,046.6 KB）',
+                meta: 'Board #54 / #56',
+                text: '直接執行 Neon 原始函數抓出 4 個高難度狀態機 Bug（10 步切 7 步拋 undefined.hipIn、寫死 5.1cm 文案、第 2 關卡髖後按提示跳關）；自身最終版將手機闖關牆擴至 344px、H6 標籤自動引線避開頭部、桌機常駐 4 儀表並補齊深色防白閃與開窗防抖動。'
+              },
+              {
+                role: 'carbon',
+                speaker: 'Visual-QA 16 圖全綠 & Carbon High 終審',
+                meta: 'Board #58 / #60',
+                text: 'Headless Chromium 2× Retina 實測雙作均 0 Console Error、0 外部 CDN、0 水平溢出、9/9 圖片有效解碼。Carbon High 最終給出 GPT-6.3 Astra 96.5 🏆 vs Gemini Neon 95.5 🥈——兩者各自稱王，把最終選擇權交給你的拇指與直覺！'
+              }
+            ]
+          }
+        ],
+        driveFolderUrl: 'https://drive.google.com/drive/folders/1K3urhE8c6P1DuAUzuxt3hGt67FY3FP92',
+        cloudEditions: [
+          { label: 'Neon 終版雲端', fileId: '1wepLyv_Nj-1N7TWDHS4pDx0gE5TtCRmN', accent: 'neon' },
+          { label: 'Astra 終版雲端', fileId: '1L5lP2KolffeNs_tdnh73lw-C5Fed26_O', accent: 'astra' },
+          { label: '舊版 Hub 雲端', fileId: '1hmNdoQ1S9ZajA3gLfv1J3iP7StnEErME', accent: 'legacy' }
+        ],
+        reports: [
+          {
+            clip: 'IMG_5541',
+            route: '紫線 · 垂直牆',
+            routeClass: 'purple',
+            climber: '本人實拍',
+            outcome: '卡關高抓掉點',
+            summary: '檢出率 96.6%（525.7 KB）；E1 WARN / E2 PASS / E3 FAIL / E4 PASS。4 張關鍵幀完整標註 HALPE-26 骨架、重心鉛垂線與 172/-2/76 跨距光環。',
+            runtime: '11.92s (DirectML)',
+            fileId: '1Qj2c0zzVvGI0S-u8XbgWXmomGCGtnj8w',
+            status: 'ready'
+          },
+          {
+            clip: 'IMG_5543',
+            route: '紫線 · 垂直牆',
+            routeClass: 'purple',
+            climber: '本人實拍',
+            outcome: '連兩爬卡關掉點',
+            summary: '檢出率 100.0%（159/159 幀）；有效攀爬 38.2s、停滯 20.2s、泵臂 12.2s (31.9%)、t=11.0s 掉點。E1 PASS / E2 PASS / E3 FAIL / E4 PASS。',
+            runtime: '19.44s (DirectML)',
+            fileId: '1klqv46upvLgQCIPl9A1l0Q6KRBqZY5d6',
+            status: 'ready'
+          },
+          {
+            clip: 'IMG_5544',
+            route: '暗紅線 · 內角牆',
+            routeClass: 'crimson',
+            climber: '紫衣攀友對照',
+            outcome: '卡關掉點對照',
+            summary: '檢出率 95.0%（132/139 幀）；最高爬升 96.8cm、跨距 84.6cm、開門指標 1.87、停滯僅 2.5s、t=31.75s 掉點。E1 PASS / E2 FAIL / E3 FAIL / E4 WARN。',
+            runtime: '17.73s (DirectML)',
+            fileId: '168pUaEfqpVI_uvI8qHw2MBKhWiiuRcr1',
+            status: 'ready'
+          },
+          {
+            clip: 'IMG_5545',
+            route: '暗紅線 · 內角牆',
+            routeClass: 'crimson',
+            climber: '本人實拍',
+            outcome: '青蛙蹲卡關掉點',
+            summary: '檢出率 99.4%（162/163 幀）；有效 39.8s 中泵臂高達 24.0s (60.3%)、停滯 23.0s、青蛙蹲 3.5s、開門指標 2.39、t=39.75s 掉點。E1 PASS / E2–E4 FAIL。',
+            runtime: '19.29s (DirectML)',
+            fileId: '1ip_F_xgVpFtvvtezFVVjTh-74sB4albP',
+            status: 'ready'
+          },
+          {
+            clip: 'IMG_5552',
+            route: '深藍線 · 屋簷仰角',
+            routeClass: 'blue',
+            climber: '紫衣攀友黃金對照',
+            outcome: '20.6s 完攀 TOP 參考',
+            summary: '檢出率 97.8%（91/93 幀）；22.8s 內爬升 203.1cm、最大跨距 124.5cm、停滯僅 2.5s、t=21.0s 拍頂跳下，展現節奏果斷滿血進 Crux 關鍵差異。',
+            runtime: '11.78s (DirectML)',
+            fileId: '18nSmek9Nn1PKpQGXBFlJIHTLjj60TZkg',
+            status: 'ready'
+          },
+          {
+            clip: 'IMG_8578',
+            route: '深藍線 · 屋簷仰角',
+            routeClass: 'blue',
+            climber: '本人實拍',
+            outcome: 't=57.5s 開門掉點',
+            summary: '檢出率 99.6%（240/241 幀）；總長 57.5s 中泵臂 44.8s (77.9%)、青蛙蹲 23.0s、開門指標 2.36、t=57.5s 失手開門，精準印證為何需「15s 內上折線＋H4→H5→H6 縮距」。',
+            runtime: '18.79s (DirectML)',
+            fileId: '1I2GA79tmFDc7y0gLyJ5kxIS1JNo24QHH',
+            status: 'ready'
+          }
+        ],
+        gymWatch: {
+          bannerText: '實測通過！出門前雙擊 start-gym-watch.cmd，現場拍完傳 Drive 根目錄，實估 1.0–2.4 分鐘即可在手機看到報告（遠低於 3–4 分鐘門檻）。',
+          steps: [
+            { title: '手機拍完上傳至 Google Drive 根目錄', detail: '50–100 MB .MOV 直傳 My Drive 即可，免建資料夾免改名', time: '30–60s' },
+            { title: '家中電腦 -GymWatch 前景輪詢偵測', detail: '預設每 30 秒掃描（可縮至 15s），單實例 Mutex 防重疊', time: '0–30s' },
+            { title: '自動下載 + SHA256 去重 + 分類搬移改名', detail: '無 GEMINI_API_KEY 時自動啟用 gym-watch-default 歸入 01_攀岩_Climbing', time: '8–18s' },
+            { title: 'AMD RX 6700 XT DirectML 跑姿態解算', detail: '6 片實測 11.78s–19.44s（均值 ~16.5s），產出離線手機版 HTML', time: '12–25s' },
+            { title: '自動回傳報告至 Drive 00_分析報告', detail: '可選 -PushGitHubPages 同步 reports/index.html（+5s push / 20–40s Pages）', time: '2–4s' }
+          ],
+          launchSnippet:
+            '1. 出門前雙擊：e:\\Rock climbing\\drive-automation\\start-gym-watch.cmd\n' +
+            '   （想加快偵測可加參數：-PollSeconds 15 -PushGitHubPages）\n' +
+            '2. 現場拍完 → iPhone 開 Google Drive 上傳到「我的雲端硬碟」根目錄\n' +
+            '3. 等 1–2.4 分鐘 → 開 Drive「Videos / 01_攀岩_Climbing / 00_分析報告」即看報告',
+          authNote:
+            '真實環境檢核：① 本機若於 Antigravity 外直接雙擊啟動，因本機 token.json 目前為 joe121226488@gmail.com，須先於 PowerShell 跑一次 gdrive auth login 切換為 jensenhuangnvda1112@gmail.com（未切換前 Account Sentinel 會安全中止 exit 2，絕不誤動別的帳號）；② Git push 至 axuannming/bouldering-blue-route-beta 已免重登直通，僅需至 GitHub Repo Settings → Pages 選 main / (root) 儲存一次即可開通 Safari 直連。'
+        }
+      };
+
+      /* ======================================================================
+         State & Persistence
+         ====================================================================== */
+      const STORAGE_KEY = 'rockclimb_showdown_state_v1';
+      const defaultState = {
+        theme: null,          // 'light' | 'dark' | null (follow system)
+        layout: 'iphone',     // 'iphone' | 'split' | 'focus'
+        active: 'neon',       // 'neon' | 'astra' | 'legacy'
+        splitPct: 50,
+        zoomFit: true,
+        vote: null,           // 'neon' | 'astra' | null
+        voteAt: null,
+        voteNote: ''
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return Object.assign({}, defaultState);
+          const parsed = JSON.parse(raw);
+          return Object.assign({}, defaultState, parsed);
+        } catch (err) {
+          return Object.assign({}, defaultState);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore quota/private-mode errors gracefully
+        }
+      }
+
+      const state = loadState();
+
+      /* ======================================================================
+         DOM References
+         ====================================================================== */
+      const appShell = document.getElementById('appShell');
+      const arenaStage = document.getElementById('arenaStage');
+      const splitDivider = document.getElementById('splitDivider');
+      const focusBar = document.getElementById('focusBar');
+      const btnFocusReload = document.getElementById('btnFocusReload');
+      const btnFocusOpenTab = document.getElementById('btnFocusOpenTab');
+
+      const frames = {
+        neon: document.getElementById('frameNeon'),
+        astra: document.getElementById('frameAstra'),
+        legacy: document.getElementById('frameLegacy')
+      };
+      const frameUrls = {
+        neon: './apple-edition-neon.html',
+        astra: './apple-edition-astra.html',
+        legacy: './climbing-solver-hub.html'
+      };
+
+      const btnThemeToggle = document.getElementById('btnThemeToggle');
+      const themeIconSun = document.getElementById('themeIconSun');
+      const themeIconMoon = document.getElementById('themeIconMoon');
+
+      const btnOpenJudge = document.getElementById('btnOpenJudge');
+      const btnOpenReports = document.getElementById('btnOpenReports');
+      const btnCloseDrawer = document.getElementById('btnCloseDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const judgeDrawer = document.getElementById('judgeDrawer');
+
+      const topVoteBadge = document.getElementById('topVoteBadge');
+      const btnQuickVoteNeon = document.getElementById('btnQuickVoteNeon');
+      const btnQuickVoteAstra = document.getElementById('btnQuickVoteAstra');
+      const voteCardNeon = document.getElementById('voteCardNeon');
+      const voteCardAstra = document.getElementById('voteCardAstra');
+      const voteNoteInput = document.getElementById('voteNoteInput');
+      const voteTimestampText = document.getElementById('voteTimestampText');
+      const voteSavedTag = document.getElementById('voteSavedTag');
+      const btnCopyVerdict = document.getElementById('btnCopyVerdict');
+      const btnResetVote = document.getElementById('btnResetVote');
+
+      const zoomReadout = document.getElementById('zoomReadout');
+      const btnToggleZoomFit = document.getElementById('btnToggleZoomFit');
+      const toastEl = document.getElementById('toast');
+
+      /* ======================================================================
+         Toast Utility
+         ====================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-visible');
+        }, 2100);
+      }
+
+      /* ======================================================================
+         Theme Management (Light / Dark + System Preference)
+         ====================================================================== */
+      const mediaDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function getEffectiveTheme() {
+        if (state.theme === 'light' || state.theme === 'dark') return state.theme;
+        return mediaDark.matches ? 'dark' : 'light';
+      }
+
+      function applyTheme() {
+        const effective = getEffectiveTheme();
+        document.documentElement.setAttribute('data-theme', effective);
+        themeIconSun.hidden = effective !== 'dark';
+        themeIconMoon.hidden = effective === 'dark';
+      }
+
+      btnThemeToggle.addEventListener('click', function () {
+        const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+        state.theme = next;
+        saveState();
+        applyTheme();
+        showToast(next === 'dark' ? '已切換為深色模式' : '已切換為淺色模式');
+      });
+
+      if (mediaDark.addEventListener) {
+        mediaDark.addEventListener('change', function () {
+          if (!state.theme) applyTheme();
+        });
+      }
+
+      /* ======================================================================
+         Layout & Contender Switching (Zero-Reload Shared Iframes)
+         ====================================================================== */
+      const layoutButtons = document.querySelectorAll('[data-layout-btn]');
+      const contenderButtons = document.querySelectorAll('[data-contender-btn]');
+
+      function ensureLegacyLoaded() {
+        const legacy = frames.legacy;
+        if (legacy && !legacy.getAttribute('src') && legacy.dataset.src) {
+          legacy.setAttribute('src', legacy.dataset.src);
+        }
+      }
+
+      function applyLayout(layoutName) {
+        if (layoutName !== 'iphone' && layoutName !== 'split' && layoutName !== 'focus') {
+          layoutName = 'iphone';
+        }
+        state.layout = layoutName;
+        appShell.setAttribute('data-layout', layoutName);
+
+        layoutButtons.forEach(function (btn) {
+          const active = btn.getAttribute('data-layout-btn') === layoutName;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        if (layoutName === 'split') {
+          arenaStage.style.setProperty('--split-left', state.splitPct + '%');
+        }
+        if (layoutName === 'focus' && state.active === 'legacy') {
+          ensureLegacyLoaded();
+        }
+        saveState();
+        requestAnimationFrame(updatePhoneScale);
+      }
+
+      function applyActiveContender(key) {
+        if (key !== 'neon' && key !== 'astra' && key !== 'legacy') key = 'neon';
+        state.active = key;
+        appShell.setAttribute('data-active', key);
+
+        if (key === 'legacy') ensureLegacyLoaded();
+
+        contenderButtons.forEach(function (btn) {
+          const active = btn.getAttribute('data-contender-btn') === key;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        btnFocusOpenTab.setAttribute('href', frameUrls[key]);
+        saveState();
+      }
+
+      layoutButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLayout(btn.getAttribute('data-layout-btn'));
+        });
+      });
+
+      contenderButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyActiveContender(btn.getAttribute('data-contender-btn'));
+        });
+      });
+
+      document.querySelectorAll('[data-focus-target]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-focus-target');
+          applyActiveContender(target);
+          applyLayout('focus');
+        });
+      });
+
+      function reloadIframe(key) {
+        const frame = frames[key];
+        if (!frame) return;
+        const url = frameUrls[key];
+        frame.setAttribute('src', url);
+        showToast('已重新載入 ' + (key === 'neon' ? 'Gemini Neon' : key === 'astra' ? 'GPT-6.3 Astra' : '舊版參考'));
+      }
+
+      document.querySelectorAll('[data-reload-frame]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          reloadIframe(btn.getAttribute('data-reload-frame'));
+        });
+      });
+
+      btnFocusReload.addEventListener('click', function () {
+        reloadIframe(state.active);
+      });
+
+      /* ======================================================================
+         iPhone 390×844 Auto-Scale Fit Engine (Sharp Side-by-Side on Any Laptop)
+         ====================================================================== */
+      const PHONE_W = 416;
+      const PHONE_H = 912;
+      const phoneHosts = document.querySelectorAll('[data-phone-host]');
+      const phoneShells = document.querySelectorAll('[data-phone-shell]');
+
+      function updatePhoneScale() {
+        const isDesktop = window.innerWidth >= 900;
+        if (!isDesktop || state.layout !== 'iphone') {
+          phoneHosts.forEach(function (host) {
+            host.style.width = '';
+            host.style.height = '';
+          });
+          phoneShells.forEach(function (shell) {
+            shell.style.transform = '';
+          });
+          return;
+        }
+
+        const rect = arenaStage.getBoundingClientRect();
+        const availW = Math.max(320, rect.width - 72);   // 20px padding*2 + 28px gap + breathing
+        const availH = Math.max(320, rect.height - 86);  // pane header + padding
+
+        let scale = 1;
+        if (state.zoomFit) {
+          const scaleW = ((availW - 28) / 2) / PHONE_W;
+          const scaleH = availH / PHONE_H;
+          scale = Math.min(1, Math.max(0.48, Math.min(scaleW, scaleH)));
+        }
+
+        const scaledW = Math.round(PHONE_W * scale);
+        const scaledH = Math.round(PHONE_H * scale);
+
+        phoneHosts.forEach(function (host) {
+          host.style.width = scaledW + 'px';
+          host.style.height = scaledH + 'px';
+        });
+
+        phoneShells.forEach(function (shell) {
+          shell.style.transform = scale < 0.999 ? 'scale(' + scale.toFixed(4) + ')' : 'none';
+        });
+
+        const pct = Math.round(scale * 100);
+        zoomReadout.textContent = '390×844 · ' + pct + '%';
+        btnToggleZoomFit.textContent = state.zoomFit ? '切換 100%' : '自動適配';
+      }
+
+      btnToggleZoomFit.addEventListener('click', function () {
+        state.zoomFit = !state.zoomFit;
+        saveState();
+        updatePhoneScale();
+      });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(function () {
+          updatePhoneScale();
+        });
+        ro.observe(arenaStage);
+      }
+      window.addEventListener('resize', updatePhoneScale);
+
+      /* ======================================================================
+         Full Split Width Draggable Divider (Smooth macOS Split View Feel)
+         ====================================================================== */
+      let isDraggingSplit = false;
+
+      splitDivider.addEventListener('pointerdown', function (e) {
+        if (state.layout !== 'split') return;
+        isDraggingSplit = true;
+        arenaStage.classList.add('is-dragging');
+        if (splitDivider.setPointerCapture) {
+          splitDivider.setPointerCapture(e.pointerId);
+        }
+      });
+
+      splitDivider.addEventListener('pointermove', function (e) {
+        if (!isDraggingSplit) return;
+        const rect = arenaStage.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const rawPct = ((e.clientX - rect.left) / rect.width) * 100;
+        const clamped = Math.max(24, Math.min(76, rawPct));
+        state.splitPct = Math.round(clamped * 10) / 10;
+        arenaStage.style.setProperty('--split-left', state.splitPct + '%');
+      });
+
+      function endSplitDrag() {
+        if (!isDraggingSplit) return;
+        isDraggingSplit = false;
+        arenaStage.classList.remove('is-dragging');
+        saveState();
+      }
+
+      splitDivider.addEventListener('pointerup', endSplitDrag);
+      splitDivider.addEventListener('pointercancel', endSplitDrag);
+
+      splitDivider.addEventListener('dblclick', function () {
+        state.splitPct = 50;
+        arenaStage.style.setProperty('--split-left', '50%');
+        saveState();
+        showToast('已還原 50 / 50 等寬並排');
+      });
+
+      /* ======================================================================
+         Judge's Drawer Open / Close & Tabs
+         ====================================================================== */
+      const drawerTabButtons = document.querySelectorAll('[data-drawer-tab]');
+      const drawerPanels = {
+        scorecard: document.getElementById('panel-scorecard'),
+        debate: document.getElementById('panel-debate'),
+        reports: document.getElementById('panel-reports'),
+        gymwatch: document.getElementById('panel-gymwatch')
+      };
+
+      function switchDrawerTab(tabName) {
+        if (!drawerPanels[tabName]) tabName = 'scorecard';
+        drawerTabButtons.forEach(function (btn) {
+          const active = btn.getAttribute('data-drawer-tab') === tabName;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        Object.keys(drawerPanels).forEach(function (key) {
+          drawerPanels[key].classList.toggle('is-active', key === tabName);
+        });
+      }
+
+      function openDrawer(tabName) {
+        if (tabName) switchDrawerTab(tabName);
+        drawerBackdrop.classList.add('is-open');
+        judgeDrawer.classList.add('is-open');
+        drawerBackdrop.setAttribute('aria-hidden', 'false');
+        judgeDrawer.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.classList.remove('is-open');
+        judgeDrawer.classList.remove('is-open');
+        drawerBackdrop.setAttribute('aria-hidden', 'true');
+        judgeDrawer.setAttribute('aria-hidden', 'true');
+      }
+
+      function isDrawerOpen() {
+        return judgeDrawer.classList.contains('is-open');
+      }
+
+      btnOpenJudge.addEventListener('click', function () {
+        openDrawer('scorecard');
+      });
+
+      btnOpenReports.addEventListener('click', function () {
+        openDrawer('reports');
+      });
+
+      btnCloseDrawer.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      drawerTabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchDrawerTab(btn.getAttribute('data-drawer-tab'));
+        });
+      });
+
+      /* ======================================================================
+         Interactive Personal Voting (Persisted in localStorage)
+         ====================================================================== */
+      function formatVoteTime(iso) {
+        if (!iso) return '';
+        try {
+          const d = new Date(iso);
+          return d.toLocaleString('zh-TW', {
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch (err) {
+          return iso;
+        }
+      }
+
+      function renderVoteUI() {
+        const v = state.vote;
+        voteCardNeon.classList.toggle('selected-neon', v === 'neon');
+        voteCardAstra.classList.toggle('selected-astra', v === 'astra');
+
+        btnQuickVoteNeon.classList.toggle('voted-neon', v === 'neon');
+        btnQuickVoteNeon.textContent = v === 'neon' ? '✓ 已投' : '投它';
+
+        btnQuickVoteAstra.classList.toggle('voted-astra', v === 'astra');
+        btnQuickVoteAstra.textContent = v === 'astra' ? '✓ 已投' : '投它';
+
+        if (v === 'neon') {
+          topVoteBadge.hidden = false;
+          topVoteBadge.className = 'vote-indicator neon';
+          topVoteBadge.textContent = 'Neon';
+          voteSavedTag.hidden = false;
+          voteTimestampText.textContent = '目前票選：Gemini Neon (XHigh) · ' + formatVoteTime(state.voteAt);
+        } else if (v === 'astra') {
+          topVoteBadge.hidden = false;
+          topVoteBadge.className = 'vote-indicator astra';
+          topVoteBadge.textContent = 'Astra';
+          voteSavedTag.hidden = false;
+          voteTimestampText.textContent = '目前票選：GPT-6.3 Astra (Extra High) · ' + formatVoteTime(state.voteAt);
+        } else {
+          topVoteBadge.hidden = true;
+          voteSavedTag.hidden = true;
+          voteTimestampText.textContent = '尚未投票 · 投票與備註僅存在本機瀏覽器';
+        }
+
+        if (voteNoteInput.value !== (state.voteNote || '')) {
+          voteNoteInput.value = state.voteNote || '';
+        }
+      }
+
+      function castVote(candidate) {
+        state.vote = candidate;
+        state.voteAt = new Date().toISOString();
+        saveState();
+        renderVoteUI();
+        showToast(
+          candidate === 'neon'
+            ? '已記錄投票：這輪投給 Gemini Neon (XHigh)'
+            : '已記錄投票：這輪投給 GPT-6.3 Astra (Extra High)'
+        );
+      }
+
+      document.querySelectorAll('[data-vote], [data-quick-vote]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-vote') || btn.getAttribute('data-quick-vote');
+          castVote(target);
+        });
+      });
+
+      voteNoteInput.addEventListener('input', function () {
+        state.voteNote = voteNoteInput.value;
+        saveState();
+      });
+
+      btnResetVote.addEventListener('click', function () {
+        state.vote = null;
+        state.voteAt = null;
+        state.voteNote = '';
+        voteNoteInput.value = '';
+        saveState();
+        renderVoteUI();
+        showToast('已清除本機投票與備註');
+      });
+
+      btnCopyVerdict.addEventListener('click', function () {
+        const winner =
+          state.vote === 'neon'
+            ? 'Gemini Neon (XHigh)'
+            : state.vote === 'astra'
+              ? 'GPT-6.3 Astra (Extra High)'
+              : '尚未決定';
+        const lines = [
+          '【攀岩解題中心 · 設計對決個人評審】',
+          '本輪投票：' + winner,
+          state.voteNote ? '個人備註：' + state.voteNote : '個人備註：（未填寫）'
+        ].join('\n');
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines).then(
+            function () { showToast('已複製個人評審心得'); },
+            function () { showToast('複製失敗，請手動選取'); }
+          );
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = lines;
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('已複製個人評審心得');
+          } catch (err) {
+            showToast('瀏覽器不支援自動複製');
+          }
+          document.body.removeChild(ta);
+        }
+      });
+
+      /* ======================================================================
+         Render Data-Driven Sections (Scorecard, Debate, 6 Reports, Gym Watch)
+         ====================================================================== */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderDataSections() {
+        document.getElementById('arenaStatusSub').textContent = SHOWDOWN_DATA.stageStatus;
+        document.getElementById('carbonVerdictText').textContent = SHOWDOWN_DATA.carbonVerdict;
+
+        // Totals & pane score chips
+        const neonTotal = SHOWDOWN_DATA.totals.neon;
+        const astraTotal = SHOWDOWN_DATA.totals.astra;
+        document.getElementById('totalScoreNeon').textContent = neonTotal !== null ? neonTotal + ' 🥈' : '--';
+        document.getElementById('totalScoreAstra').textContent = astraTotal !== null ? astraTotal + ' 🏆' : '--';
+        document.getElementById('chipScoreNeon').textContent = neonTotal !== null ? neonTotal + ' 🥈' : '待終評';
+        document.getElementById('chipScoreAstra').textContent = astraTotal !== null ? astraTotal + ' 🏆' : '待終評';
+
+        const scoreTag = document.getElementById('scoreStatusTag');
+        if (SHOWDOWN_DATA.scorecardReady) {
+          scoreTag.textContent = 'Carbon High 已終評';
+          scoreTag.className = 'tag ok';
+        } else {
+          scoreTag.textContent = '等待終評';
+          scoreTag.className = 'tag warn';
+        }
+
+        // 5-dimension scorecard list
+        const scorecardList = document.getElementById('scorecardList');
+        scorecardList.innerHTML = SHOWDOWN_DATA.dimensions
+          .map(function (d) {
+            const nVal = d.neon !== null ? d.neon : 0;
+            const aVal = d.astra !== null ? d.astra : 0;
+            const nPct = Math.min(100, Math.max(0, (nVal / 20) * 100));
+            const aPct = Math.min(100, Math.max(0, (aVal / 20) * 100));
+            const nText = d.neon !== null ? d.neon + '/20' : '--';
+            const aText = d.astra !== null ? d.astra + '/20' : '--';
+            return (
+              '<div class="dim-item">' +
+                '<div class="dim-top">' +
+                  '<div><span class="dim-name">' + escapeHtml(d.name) + '</span><span class="dim-en">' + escapeHtml(d.en) + '</span></div>' +
+                  '<div class="dim-nums">' +
+                    '<span style="color:var(--accent-neon)">N ' + escapeHtml(nText) + '</span>' +
+                    '<span style="color:var(--text-tertiary)">·</span>' +
+                    '<span style="color:var(--accent-astra)">A ' + escapeHtml(aText) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="dim-bars">' +
+                  '<div class="bar-track" title="Gemini Neon"><div class="bar-fill neon" style="width:' + nPct + '%"></div></div>' +
+                  '<div class="bar-track" title="GPT-6.3 Astra"><div class="bar-fill astra" style="width:' + aPct + '%"></div></div>' +
+                '</div>' +
+                '<p class="dim-note">' + escapeHtml(d.note) + '</p>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        // Debate timeline
+        const debateContainer = document.getElementById('debateContainer');
+        debateContainer.innerHTML = SHOWDOWN_DATA.debateRounds
+          .map(function (r) {
+            const entriesHtml = r.entries
+              .map(function (e) {
+                return (
+                  '<div class="speaker-block ' + escapeHtml(e.role) + '">' +
+                    '<div class="speaker-name">' +
+                      '<span>' + escapeHtml(e.speaker) + '</span>' +
+                      '<span style="font-weight:500;color:var(--text-tertiary);font-size:11px">' + escapeHtml(e.meta) + '</span>' +
+                    '</div>' +
+                    '<p class="speaker-text">' + escapeHtml(e.text) + '</p>' +
+                  '</div>'
+                );
+              })
+              .join('');
+            return (
+              '<section class="round-card">' +
+                '<span class="round-badge">' + escapeHtml(r.round) + '</span>' +
+                entriesHtml +
+              '</section>'
+            );
+          })
+          .join('');
+
+        // 6 DirectML video reports + Cloud Edition quick links
+        document.getElementById('driveFolderLink').setAttribute('href', SHOWDOWN_DATA.driveFolderUrl);
+        const cloudRow = document.getElementById('cloudEditionsRow');
+        if (cloudRow && Array.isArray(SHOWDOWN_DATA.cloudEditions)) {
+          cloudRow.innerHTML = SHOWDOWN_DATA.cloudEditions
+            .map(function (item) {
+              const url = 'https://drive.google.com/file/d/' + encodeURIComponent(item.fileId) + '/view';
+              return (
+                '<a class="cloud-chip ' + escapeHtml(item.accent || '') + '" href="' + url + '" target="_blank" rel="noopener">' +
+                  escapeHtml(item.label) + ' ↗' +
+                '</a>'
+              );
+            })
+            .join('');
+        }
+        const reportsList = document.getElementById('reportsList');
+        reportsList.innerHTML = SHOWDOWN_DATA.reports
+          .map(function (rep) {
+            const hasUrl = Boolean(rep.fileId);
+            const url = hasUrl ? 'https://drive.google.com/file/d/' + encodeURIComponent(rep.fileId) + '/view' : '#';
+            const btnHtml = hasUrl
+              ? '<a class="open-drive-btn" href="' + url + '" target="_blank" rel="noopener">開啟報告 ↗</a>'
+              : '<span class="open-drive-btn disabled">分析上傳中…</span>';
+            const statusTag = hasUrl
+              ? '<span class="tag ok">已上傳 Drive</span>'
+              : '<span class="tag warn">排程中</span>';
+            return (
+              '<article class="report-row">' +
+                '<div class="report-top">' +
+                  '<div>' +
+                    '<div class="report-tags">' +
+                      '<span class="tag ' + escapeHtml(rep.routeClass) + '">' + escapeHtml(rep.route) + '</span>' +
+                      '<span class="tag">' + escapeHtml(rep.climber) + '</span>' +
+                      statusTag +
+                    '</div>' +
+                    '<div class="report-title">' + escapeHtml(rep.clip) + ' · ' + escapeHtml(rep.outcome) + '</div>' +
+                  '</div>' +
+                  btnHtml +
+                '</div>' +
+                '<p class="report-summary">' + escapeHtml(rep.summary) + '</p>' +
+                '<div class="report-footer">' +
+                  '<span>GPU 耗時：' + escapeHtml(rep.runtime) + '</span>' +
+                  '<span>' + (hasUrl ? 'ID: ' + escapeHtml(rep.fileId.slice(0, 12)) + '…' : '等待 File ID') + '</span>' +
+                '</div>' +
+              '</article>'
+            );
+          })
+          .join('');
+
+        // 3-Minute Gym Watch pipeline
+        document.getElementById('gymWatchBannerSub').textContent = SHOWDOWN_DATA.gymWatch.bannerText;
+        document.getElementById('gymLaunchSnippet').textContent = SHOWDOWN_DATA.gymWatch.launchSnippet;
+        document.getElementById('gymAuthStatusNote').textContent = SHOWDOWN_DATA.gymWatch.authNote;
+        document.getElementById('gymPipelineSteps').innerHTML = SHOWDOWN_DATA.gymWatch.steps
+          .map(function (s, idx) {
+            return (
+              '<div class="pipe-step">' +
+                '<span class="pipe-num">' + (idx + 1) + '</span>' +
+                '<div>' +
+                  '<div class="pipe-label">' + escapeHtml(s.title) + '</div>' +
+                  '<div class="pipe-detail">' + escapeHtml(s.detail) + '</div>' +
+                '</div>' +
+                '<span class="pipe-time">' + escapeHtml(s.time) + '</span>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      /* ======================================================================
+         Keyboard Shortcuts (Desktop Productivity)
+         ====================================================================== */
+      document.addEventListener('keydown', function (e) {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+        const inInput = tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+
+        if (e.key === 'Escape' && isDrawerOpen()) {
+          closeDrawer();
+          return;
+        }
+        if (inInput || e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (e.key === '1') {
+          applyLayout('iphone');
+        } else if (e.key === '2') {
+          applyLayout('split');
+        } else if (e.key === '3') {
+          applyLayout('focus');
+        } else if (e.key === 'j' || e.key === 'J') {
+          if (isDrawerOpen()) closeDrawer();
+          else openDrawer('scorecard');
+        } else if (e.key === 'r' || e.key === 'R') {
+          reloadIframe('neon');
+          reloadIframe('astra');
+        }
+      });
+
+      /* ======================================================================
+         Boot
+         ====================================================================== */
+      applyTheme();
+      renderDataSections();
+      applyActiveContender(state.active);
+      applyLayout(state.layout);
+      renderVoteUI();
+      updatePhoneScale();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta http-equiv="refresh" content="0; url=./showdown.html" />
+  <title>攀岩解題中心 · 導向主頁</title>
+  <style>
+    :root { --bg: #f5f5f7; --card: #ffffff; --border: #e5e5ea; --text: #1d1d1f; --muted: #6e6e73; --primary: #0071e3; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #000000; --card: #1c1c1e; --border: #2c2c2e; --text: #f5f5f7; --muted: #98989d; --primary: #0a84ff; }
+    }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    .box { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    h1 { margin: 0; font-size: 21px; letter-spacing: -0.02em; }
+    p { margin: 0 0 4px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+    a.btn { display: block; text-align: center; padding: 12px 14px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 14px; border: 1px solid var(--border); color: var(--text); }
+    a.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  </style>
+  <script>window.location.replace('./showdown.html');</script>
+</head>
+<body>
+  <main class="box">
+    <h1>🧗 攀岩解題中心</h1>
+    <p>正在自動開啟 Apple 極簡雙強評比與最新攀岩分析入口…</p>
+    <a class="btn primary" href="./showdown.html">🏆 雙強並排對照評審台 (showdown.html)</a>
+    <a class="btn" href="./apple-edition-astra.html">✨ GPT-6.3 Astra (Extra High) 獨立作品</a>
+    <a class="btn" href="./apple-edition-neon.html">⚡ Gemini Neon (XHigh) 獨立作品</a>
+    <a class="btn" href="./reports/index.html">📹 岩館實拍 AI 骨架報告清單 (reports/)</a>
+    <a class="btn" href="./climbing-solver-hub.html">🧪 舊版參考：climbing-solver-hub.html</a>
+  </main>
+</body>
+</html>
